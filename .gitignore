@@ -96,3 +96,11 @@ log.html
 report.html
 output.xml
 selenium-screenshot-*
+# AWS and Terraform - NEVER COMMIT THESE
+*.pem
+*.key
+terraform.tfvars
+*.tfstate
+*.tfstate.backup
+.terraform/
+*.backup

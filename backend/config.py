@@ -10,6 +10,11 @@ SECRET_KEY = os.getenv("SECRET_KEY", "dev-key-change-in-production")
 # Database URL - construct path relative to backend directory
 def get_database_url():
     db_url = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///db/taskline.db")
+    
+    # If it's PostgreSQL, return as-is (AWS will provide this)
+    if db_url.startswith("postgresql"):
+        return db_url
+    
     if db_url.startswith("sqlite+aiosqlite:///"):
         # Extract the path part after sqlite+aiosqlite:///
         db_path_part = db_url.replace("sqlite+aiosqlite:///", "", 1)
